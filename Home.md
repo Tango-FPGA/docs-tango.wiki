@@ -6,6 +6,13 @@ guides: setting up the board, using the menus, and building cores.
 ## Guides
 
 - [Installing the firmware](Installing-the-firmware): install the Tango firmware on the board from your web browser.
+- [Flashing the firmware](Flashing-the-firmware): install the firmware from the command line, without the web installer.
+
+## Developers
+
+- [Porting a core](Porting-a-core): port an FPGA core, for example a MiSTer core, to Tango FPGA.
+- [Core interface reference](Core-interface-reference): the ports, options, menu entries and build switches the
+  framework offers a core.
 
 ## Components
 

@@ -3,6 +3,12 @@
 **Guides**
 
 - [Installing the firmware](Installing-the-firmware)
+- [Flashing the firmware](Flashing-the-firmware)
+
+**Developers**
+
+- [Porting a core](Porting-a-core)
+- [Core interface reference](Core-interface-reference)
 
 **Components**
 

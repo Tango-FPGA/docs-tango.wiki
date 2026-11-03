@@ -31,11 +31,8 @@ If you already have a file, click **choose the file yourself instead**.
 
 1. Click **Connect**.
 2. In the list that opens, pick **Bouffalo CDC DEMO** and confirm.
-3. Click **Install**. It takes about half a minute.
+3. Click **Install**. It takes a few seconds.
 4. Wait until the page says **Installed**. Do not unplug the board before that.
-
-<!-- IMAGE: the browser's port list showing "Bouffalo CDC DEMO". Crop to the dialog only: no address bar, desktop or file paths. -->
-<!-- IMAGE: the installer page after a good install, showing "Installed" and both boxes filled. Crop to the page only: no address bar, desktop or file paths. -->
 
 ## Starting the launcher
 
@@ -46,8 +43,9 @@ If you already have a file, click **choose the file yourself instead**.
 4. The launcher appears on the HDMI screen.
 
 To check the version, press **Start** + **Select** on a controller, or **F12** on a keyboard. This opens
-**System Settings**. For release `20261101` its top line starts `Firmware gd2ddb03`, and **About** shows
-`Tango FPGA v261101 (gd2ddb03)`.
+**System Settings**. Its top line shows `Firmware g<hash>`, followed by the firmware's build date and time, and
+**About** shows `Tango FPGA v<yymmdd> (g<hash>)`. Each release lists its id, `g<hash>`, in its release notes on the
+[firmware-tango Releases page](https://github.com/Tango-FPGA/firmware-tango/releases).
 
 ## Known trouble
 
@@ -67,8 +65,9 @@ holds your chip's identifier.
 
 ## Known limits
 
-- Firefox and Safari cannot run the installer: they have no Web Serial. Use Chrome or Edge.
+- Firefox and Safari cannot run the installer: they have no Web Serial. Use Chrome or Edge, or install without the
+  installer: see [Flashing the firmware](Flashing-the-firmware).
 - The installer has been tested with Chrome on Linux. Windows and macOS have not been tested yet.
 
-The command-line method and the flash layout are in the
-[firmware-tango README](https://github.com/Tango-FPGA/firmware-tango).
+The command-line method and the flash layout are on [Flashing the firmware](Flashing-the-firmware) and in the
+[firmware-tango README](https://github.com/Tango-FPGA/firmware-tango#installing).
