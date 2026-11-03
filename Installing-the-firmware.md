@@ -1,5 +1,3 @@
-# Installing the firmware
-
 This page is for anyone setting up a **Sipeed Tang Console 138K** for Tango FPGA. It shows you how to install the
 firmware from a web page, the Firmware Installer, once before first use and again for each update.
 
