@@ -20,6 +20,7 @@ Each component's README covers it in full:
 
 - [firmware-tango](https://github.com/Tango-FPGA/firmware-tango): the firmware for the board's BL616 microcontroller.
 - [sys-tango](https://github.com/Tango-FPGA/sys-tango): the framework every Tango core is built on.
+- [menu-tango](https://github.com/Tango-FPGA/menu-tango): the launcher, the core the firmware loads from the SD card at power-on.
 - [flasher-tango](https://github.com/Tango-FPGA/flasher-tango): the [Firmware Installer](https://tango-fpga.github.io/flasher-tango/) web page.
 
 The text of these pages is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
