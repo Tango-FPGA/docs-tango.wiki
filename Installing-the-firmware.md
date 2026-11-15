@@ -6,15 +6,17 @@ firmware from a web page, the Firmware Installer, once before first use and agai
 - The Tang Console 138K.
 - A USB-C cable that carries data. Some cables only charge.
 - A desktop or laptop computer with Chrome or Edge. You need no other software.
-- A microSD card with the launcher (`menu.bin`) on it. The [firmware-tango README](https://github.com/Tango-FPGA/firmware-tango#the-sd-card)
-  shows what goes on the card.
+- A microSD card with the launcher on it: the newest `menu_<date>.bin` from the menu-tango repository's
+  [`releases/` folder](https://github.com/Tango-FPGA/menu-tango/tree/main/releases), copied to the card as `/menu.bin`.
+  The [firmware-tango README](https://github.com/Tango-FPGA/firmware-tango#the-sd-card) shows what else goes on the card.
 
 ## The two files
 
 1. Open the [Firmware Installer](https://tango-fpga.github.io/flasher-tango/) in Chrome or Edge.
 2. In box 1, click **Get it from Sipeed for me**. This downloads Sipeed's program for the board's USB debugger.
-3. In box 2, click **Get it from GitHub for me**. This downloads the newest Tango firmware, and box 2 shows its
-   version.
+3. In box 2, click **Get it from GitHub for me**. This downloads the newest Tango firmware from the firmware-tango
+   repository's [`releases/` folder](https://github.com/Tango-FPGA/firmware-tango/tree/main/releases), and box 2 shows
+   its version.
 
 If you already have a file, click **choose the file yourself instead**.
 
@@ -44,8 +46,8 @@ If you already have a file, click **choose the file yourself instead**.
 
 To check the version, press **Start** + **Select** on a controller, or **F12** on a keyboard. This opens
 **System Settings**. Its top line shows `Firmware g<hash>`, followed by the firmware's build date and time, and
-**About** shows `Tango FPGA v<yymmdd> (g<hash>)`. Each release lists its id, `g<hash>`, in its release notes on the
-[firmware-tango Releases page](https://github.com/Tango-FPGA/firmware-tango/releases).
+**About** shows `Tango FPGA v<yymmdd> (g<hash>)`. `g<hash>` is the commit of the
+[firmware-tango repository](https://github.com/Tango-FPGA/firmware-tango) that the firmware was built from.
 
 ## Known trouble
 
@@ -53,7 +55,8 @@ To check the version, press **Start** + **Select** on a controller, or **F12** o
   underside) while you plug in the **MCU** cable.
 - **The launcher does not appear.** Check that nothing is plugged into the **MCU** port, and that `/menu.bin` is on
   the card.
-- **A download fails.** Use the download links the installer shows, then click **choose the file yourself instead**.
+- **A download fails.** Download the file yourself from the link the installer shows (for the firmware, the
+  firmware-tango `releases/` folder), then click **choose the file yourself instead**.
 
 ## Privacy
 

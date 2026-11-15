@@ -10,9 +10,8 @@ is on [Installing the firmware](Installing-the-firmware).
 - Bouffalo Lab's flash tool, **`BLFlashCommand`**. It is in the Bouffalo SDK, in the folder
   `tools/bflb_tools/bouffalo_flash_cube/` (for example in [MiSTle-Dev's SDK](https://github.com/MiSTle-Dev/bouffalo_sdk)).
   The commands on this page use its Linux build, `BLFlashCommand-ubuntu`.
-- **`firmware-tango_<datecode>.bin`** from the newest release on the
-  [firmware-tango Releases page](https://github.com/Tango-FPGA/firmware-tango/releases), for example
-  `firmware-tango_20261103-2.bin`. The same file is in the repository's `releases/` folder.
+- **`firmware-tango_<date>.bin`**, the newest file in the firmware-tango repository's
+  [`releases/` folder](https://github.com/Tango-FPGA/firmware-tango/tree/main/releases).
 - **`bl616_fpga_partner_Console.bin`**, the **FPGA Partner** image. It is Sipeed's firmware and is not part of any Tango
   release. Get it from [FPGA Companion](https://github.com/MiSTle-Dev/FPGA-Companion): the file
   `src/bl616/bl616_fpga_partner/bl616_fpga_partner_Console.bin` in the repository, or `bl616_fpga_partner_console60k.bin`
@@ -28,7 +27,7 @@ The BL616's flash holds two images:
 | Address | Image | What it does |
 |---|---|---|
 | `0x0` | the FPGA Partner (`bl616_fpga_partner_Console.bin`) | Keeps the board's USB debugger (JTAG and UART for a computer) working, and starts the firmware at `0x40000`. |
-| `0x40000` | `firmware-tango` (`firmware-tango_<datecode>.bin`) | The Tango firmware. |
+| `0x40000` | `firmware-tango` (`firmware-tango_<date>.bin`) | The Tango firmware. |
 
 Write both images unless you know that `0x0` already holds this FPGA Partner image (the checksum above). In that case
 only `0x40000` needs writing.
@@ -78,11 +77,11 @@ holds the whole 4 MB, with the installed firmware at `0x40000`.
        address = 0x0
 
        [custom]
-       filedir = ./firmware-tango_<datecode>.bin
+       filedir = ./firmware-tango_<date>.bin
        address = 0x40000
 
-   In `[custom]`, replace `<datecode>` with the date code in the name of the firmware file you downloaded, for example
-   `filedir = ./firmware-tango_20261103-2.bin`. To write only the firmware, leave out the `[official]` section.
+   In `[custom]`, replace `<date>` with the date in the name of the firmware file you downloaded. To write only the
+   firmware, leave out the `[official]` section.
 3. From that folder, run the flash tool. Replace `/dev/ttyACM0` with the port your computer gave the board:
 
        BLFlashCommand-ubuntu --interface=uart --baudrate=2000000 --port=/dev/ttyACM0 --chipname=bl616 --cpu_id= \
@@ -95,8 +94,10 @@ holds the whole 4 MB, with the installed firmware at `0x40000`.
 1. Plug the board into the computer again, through the **MCU** port, without holding **BOOT**. It now shows up as
    `SIPEED USB Debugger`, and JTAG works as before.
 2. Unplug the computer from the **MCU** port. The firmware does not start while a computer is connected there.
-3. Put a microSD card with the launcher (`menu.bin`) in the board. The
-   [firmware-tango README](https://github.com/Tango-FPGA/firmware-tango#the-sd-card) shows what goes on the card.
+3. Put a microSD card with the launcher in the board: the newest `menu_<date>.bin` from the menu-tango
+   repository's [`releases/` folder](https://github.com/Tango-FPGA/menu-tango/tree/main/releases), copied to the card as
+   `/menu.bin`. The [firmware-tango README](https://github.com/Tango-FPGA/firmware-tango#the-sd-card) shows what else
+   goes on the card.
 4. Power the board from its **FPGA** USB-C port or a power supply. The launcher appears on the HDMI screen.
 
 ## Which firmware is running
@@ -105,8 +106,8 @@ holds the whole 4 MB, with the installed firmware at `0x40000`.
    **System Settings**. Its top line shows `Firmware g<hash>`, followed by the firmware's build date and time.
 2. Pick **About**. Under `TangoFPGA.com` it shows `Tango FPGA v<yymmdd> (g<hash>)`.
 
-`v<yymmdd>` is the firmware's build date, and `g<hash>` is the commit it was built from. Each release lists its id in
-its release notes on the [firmware-tango Releases page](https://github.com/Tango-FPGA/firmware-tango/releases). A
+`v<yymmdd>` is the firmware's build date, and `g<hash>` is the commit of the
+[firmware-tango repository](https://github.com/Tango-FPGA/firmware-tango) that it was built from. A
 core's menu shows the same line under **System**, then **About**, with the core's name and version below it.
 
 - `-dirty` after the hash means the image was built from source that differed from that commit.

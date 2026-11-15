@@ -1,6 +1,6 @@
 This page shows you how to port an FPGA core to Tango FPGA. It is for developers who know MiSTer: how its `emu`
-module, `hps_io` and `CONF_STR` work. It describes sys-tango `20261027`, firmware-tango `20261103-2`,
-arcade-template-tango `20261028` and the console template core `Console_Template`. The signal-by-signal details are
+module, `hps_io` and `CONF_STR` work. It describes the released sys-tango, firmware-tango and
+arcade-template-tango, and the console template core `Console_Template`. The signal-by-signal details are
 on the [Core interface reference](Core-interface-reference).
 
 ## What Tango is
@@ -150,7 +150,7 @@ An `FS` entry also gives the file a save: `/saves/<name>/<rom>.sav`, served to y
 An arcade game is an `.mra` file in `/_Arcade/` and a core in `/_Arcade/cores/`. When you pick the `.mra`, the
 firmware:
 
-1. finds the core named by its `<rbf>`: `Arcade-<rbf>_<YYYYMMDD>.bin` or `<rbf>_<YYYYMMDD>.bin`, the greatest name
+1. finds the core named by its `<rbf>`: `Arcade-<rbf>_<date>.bin` or `<rbf>_<date>.bin`, the greatest name
    winning;
 2. builds the ROM from the zip files the `.mra` names, in `/games/mame/` or `/_Arcade/mame/`, checks its md5, and
    sends it at index 0;
@@ -336,12 +336,12 @@ to the name when the gate failed. The Gowin output itself is `build/out/<name>/i
 
 | Core type | File on the card | Its files |
 |---|---|---|
-| Console or computer | `/_Console/<Name>_<YYYYMMDD>.bin` | `/games/<Name>/` |
-| Arcade | `/_Arcade/cores/Arcade-<rbf>_<YYYYMMDD>.bin`, and the `.mra` in `/_Arcade/` | ROM zips in `/games/mame/` |
+| Console or computer | `/_Console/<Name>_<date>.bin` | `/games/<Name>/` |
+| Arcade | `/_Arcade/cores/Arcade-<rbf>_<date>.bin`, and the `.mra` in `/_Arcade/` | ROM zips in `/games/mame/` |
 
-The launcher lists `<Name>_<YYYYMMDD>.bin` as `<Name>` with its date code. Use your `CONF_STR` entry 0 as `<Name>`:
+The launcher lists `<Name>_<date>.bin` as `<Name>` with its date. Use your `CONF_STR` entry 0 as `<Name>`:
 the file browser, saves and settings follow entry 0, not the file name. The console template's name is
-`Console_Template`, so its card file is `Console_Template_<YYYYMMDD>.bin` and its files go in
+`Console_Template`, so its card file is `Console_Template_<date>.bin` and its files go in
 `/games/Console_Template/`.
 
 The other folders the firmware uses are in the firmware-tango README,

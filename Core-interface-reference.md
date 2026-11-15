@@ -1,6 +1,6 @@
 This page lists what the Tango framework offers a core: its ports, the option word, the `CONF_STR` entries the
 firmware understands, file transfers, pads, audio and video, and the build switches. It is the reference for
-[Porting a core](Porting-a-core). It describes sys-tango `20261027` and firmware-tango `20261103-2`. The ports are
+[Porting a core](Porting-a-core). It describes the released sys-tango and firmware-tango. The ports are
 declared in `sys/tango_core_ports.vh`; their meanings are MiSTer's (`hps_io` and the `emu` ports).
 
 ## The core module
@@ -168,7 +168,7 @@ One upload is at most 2048 bytes. `ioctl_wait` pauses it too.
 | `sd_buff_din[d]` | 8 per drive | out | Byte to write to the card |
 | `sd_buff_wr` | 1 | in | Write strobe for `sd_buff_dout` |
 
-In firmware-tango `20261103-2` only `FS` save files use these ports, on drive 0. `S` entries cannot mount an image
+In the released firmware-tango, only `FS` save files use these ports, on drive 0. `S` entries cannot mount an image
 yet.
 
 **SDRAM pins, `TANGO_SDRAM=1`** (MiSTer's emu names; your own controller):
@@ -221,7 +221,7 @@ Without it, the whole word is yours.
 ## CONF_STR entries
 
 Entries are separated by `;`. Entry 0 is the core's name, entry 1 is empty (`"MyCore;;"`), and the menu starts at
-entry 2. The table shows what firmware-tango `20261103-2` does with each entry.
+entry 2. The table shows what the released firmware-tango does with each entry.
 
 | Entry | Syntax | On Tango |
 |---|---|---|
